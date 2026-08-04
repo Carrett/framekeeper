@@ -1,4 +1,4 @@
-# Framekeeper
+# Framekeeper test
 
 Framekeeper is a self-hosted web application for inspecting, organizing, and deduplicating a movie and TV library stored on a NAS. It scans video files, extracts technical metadata with `ffprobe`, groups likely duplicates, scores their quality, and helps you reclaim space without immediately deleting anything.
 
