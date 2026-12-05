@@ -8,12 +8,20 @@ from api import trash
 from db import db
 from mount import mount_manager
 from scanner import scan_service
+from security import configure_security
 
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 
 
 def create_app():
     app = Flask(__name__, static_folder=STATIC_DIR, static_url_path="")
+
+    configure_security(
+        app,
+        bind_host=config.SERVER_HOST,
+        trusted_hosts=config.SERVER_TRUSTED_HOSTS,
+        password=os.environ.get("FRAMEKEEPER_PASSWORD"),
+    )
 
     db.init_db()
     scan_service.recover_stale_runs()

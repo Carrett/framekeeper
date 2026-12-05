@@ -170,7 +170,7 @@ export async function renderSeriesView() {
   try {
     cachedShows = await api.series();
   } catch (err) {
-    wrap.innerHTML = `<div class="empty-state">${t("common.error", { error: err.message })}</div>`;
+    wrap.replaceChildren(el("div", { class: "empty-state" }, t("common.error", { error: err.message })));
     return;
   }
 

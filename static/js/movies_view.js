@@ -57,7 +57,7 @@ export async function renderMoviesView() {
   try {
     movies = await api.movies(sort, order);
   } catch (err) {
-    wrap.innerHTML = `<div class="empty-state">${t("movies.loadError", { error: err.message })}</div>`;
+    wrap.replaceChildren(el("div", { class: "empty-state" }, t("movies.loadError", { error: err.message })));
     return;
   }
 

@@ -12,7 +12,7 @@ export async function renderTrashView() {
   try {
     items = await api.trashList();
   } catch (err) {
-    listEl.innerHTML = `<div class="empty-state">${t("common.error", { error: err.message })}</div>`;
+    listEl.replaceChildren(el("div", { class: "empty-state" }, t("common.error", { error: err.message })));
     return;
   }
 

@@ -12,7 +12,8 @@
   "db_path": "mdmgr.db",
   "server": {
     "host": "127.0.0.1",
-    "port": 5115
+    "port": 5115,
+    "trusted_hosts": []
   },
   "tmdb": {
     "read_access_token": "",
