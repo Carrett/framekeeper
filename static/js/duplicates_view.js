@@ -164,7 +164,7 @@ export async function renderDuplicatesView() {
   try {
     groups = await api.duplicates(currentType);
   } catch (err) {
-    listEl.innerHTML = `<div class="empty-state">${t("common.error", { error: err.message })}</div>`;
+    listEl.replaceChildren(el("div", { class: "empty-state" }, t("common.error", { error: err.message })));
     return;
   }
 

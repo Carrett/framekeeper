@@ -19,6 +19,7 @@ DB_PATH = os.path.join(BASE_DIR, _cfg["db_path"])
 
 SERVER_HOST = _cfg["server"]["host"]
 SERVER_PORT = _cfg["server"]["port"]
+SERVER_TRUSTED_HOSTS = _cfg["server"].get("trusted_hosts", [])
 
 _tmdb = _cfg.get("tmdb", {})
 TMDB_READ_ACCESS_TOKEN = os.environ.get("TMDB_READ_ACCESS_TOKEN") or _tmdb.get(

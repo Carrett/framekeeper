@@ -54,20 +54,22 @@ Credentials are deliberately kept outside this repository. `config.json`, `.env`
 - `mount.cifs` from `cifs-utils` when using the automatic NAS mount setup
 - A CIFS/SMB-accessible NAS library
 
-On Debian or Ubuntu, the system packages can be installed with:
+On Debian or Ubuntu, install the system packages from your distribution and
+use a virtual environment for Flask and its dependencies:
 
 ```bash
 sudo apt update
-sudo apt install python3 python3-flask ffmpeg sqlite3 cifs-utils
-```
-
-Alternatively, install Flask in a virtual environment:
-
-```bash
+sudo apt install python3 python3-venv ffmpeg cifs-utils
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install Flask
+python -m pip install -r requirements.txt
 ```
+
+For an existing virtual environment, run
+`python -m pip install --upgrade -r requirements.txt` inside it and restart
+Framekeeper. Keep the system packages (especially FFmpeg, which parses the
+library files) up to date using your distribution's security repositories. The
+Python requirements do not update FFmpeg, SQLite, or the optional CIFS tools.
 
 ## Configuration
 
@@ -77,13 +79,13 @@ Copy the example configuration and edit the local copy:
 cp config.example.json config.json
 ```
 
-The configuration has four sections:
+The configuration has five sections:
 
 | Section | Purpose |
 | --- | --- |
 | `nas` | NAS address, SMB share, mount point, library folders, trash folder, credential file, and mount wrapper |
 | `db_path` | Path of the local SQLite database |
-| `server` | Address and port used by the Flask server |
+| `server` | Bind address, port, and optional list of additional trusted hostnames |
 | `tmdb` | Optional TMDB read token and metadata language used for poster artwork |
 | `scoring` | Weights used for duplicate quality recommendations |
 
@@ -171,7 +173,23 @@ Open `http://127.0.0.1:5115` in a browser, or use the host and port from `config
 
 The SQLite schema is initialized automatically. The database is local runtime state and is not committed to Git.
 
-If the server binds to `0.0.0.0`, other devices on the network may be able to reach it. Framekeeper currently has no authentication layer, so do not expose it directly to the public internet. Prefer binding to `127.0.0.1`, a trusted private network, or placing it behind an authenticated reverse proxy.
+For single-user access, keep `server.host` set to `127.0.0.1` and leave
+`trusted_hosts` empty. This needs no password. Non-loopback binds or additional
+hostnames require a long, unique `FRAMEKEEPER_PASSWORD` in the process environment.
+Store it in your service's secret configuration, not in Git or `config.json`.
+Sign in with the username `framekeeper` and that password. Hostnames in
+`server.trusted_hosts` are written without schemes or ports.
+
+Do not expose the Flask development server directly to the network. For remote
+access, leave it bound to loopback behind an HTTPS reverse proxy on a trusted
+network. Configure the proxy to preserve the intended Host and pass the
+Authorization header. Add that hostname to `server.trusted_hosts` and set
+`FRAMEKEEPER_PASSWORD`; Basic authentication must only be sent over HTTPS
+outside loopback. Keep the backend port private.
+
+Non-read-only API requests require both JSON and the header
+`X-Framekeeper-Request: 1`. The built-in web UI adds the header automatically.
+Update any scripts that call the API directly.
 
 ## Typical workflow
 

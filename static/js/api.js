@@ -10,7 +10,7 @@ async function getJSON(url) {
 async function postJSON(url, body) {
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Framekeeper-Request": "1" },
     body: JSON.stringify(body || {}),
   });
   const data = await res.json().catch(() => ({}));

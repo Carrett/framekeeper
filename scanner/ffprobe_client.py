@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 from dataclasses import dataclass, field
 
@@ -115,7 +116,8 @@ def probe_file(path, timeout=FFPROBE_TIMEOUT):
                 "-print_format", "json",
                 "-show_format",
                 "-show_streams",
-                path,
+                "-protocol_whitelist", "file",
+                os.path.abspath(path),
             ],
             capture_output=True,
             text=True,

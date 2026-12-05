@@ -11,3 +11,5 @@ config.json
 *.cred
 *.pem
 *.key
+
+.venv/
